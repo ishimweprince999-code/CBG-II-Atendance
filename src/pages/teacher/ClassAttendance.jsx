@@ -122,7 +122,7 @@ const ClassAttendance = ({ classes, backendStatus }) => {
   const generateMockSessions = () => {
     const now = new Date();
     const classId = resolveClassId(selectedClass);
-    const classObj = classes.find(c => c.id == classId);
+    const _classObj = classes.find(c => c.id == classId);
     const studentCount = mockStudentsByClass[classId]?.length || 0;
     
     const mockSessions = [
@@ -216,12 +216,12 @@ const ClassAttendance = ({ classes, backendStatus }) => {
   const generateMockAttendance = () => {
     const classId = resolveClassId(selectedClass);
     const classStudents = mockStudentsByClass[classId] || [];
-    const classObj = classes.find(c => c.id == classId);
+    const _classObj = classes.find(c => c.id == classId);
     
     // Add class name to each student
     const attendanceWithClass = classStudents.map(student => ({
       ...student,
-      class_name: classObj?.name || 'Demo Class'
+      class_name: _classObj?.name || 'Demo Class'
     }));
     
     setSessionAttendance(attendanceWithClass);
@@ -282,38 +282,55 @@ const ClassAttendance = ({ classes, backendStatus }) => {
   };
 
   return (
-    <div className="space-y-6">
-      <div className="flex justify-between items-center">
-        <h1 className="text-2xl font-bold text-gray-900">Class Attendance</h1>
-        <div className="text-sm text-gray-600">
-          Sessions auto-start every 1 minute
-          {backendStatus === 'error' && (
-            <span className="ml-2 text-orange-600">(Demo Mode)</span>
-          )}
+    <div className="space-y-6 animate-fade-in">
+      {/* Header */}
+      <div className="bg-gradient-to-r from-purple-600 via-indigo-600 to-blue-600 dark:from-purple-700 dark:via-indigo-700 dark:to-blue-700 text-white rounded-2xl p-6 md:p-8 shadow-xl">
+        <div className="flex flex-col md:flex-row items-start md:items-center justify-between">
+          <div>
+            <h1 className="text-2xl md:text-3xl font-bold mb-2">Class Attendance</h1>
+            <p className="text-purple-100 text-sm md:text-base opacity-90">
+              Monitor real-time attendance across all classes.
+            </p>
+          </div>
+          <div className="mt-4 md:mt-0 flex flex-col sm:flex-row items-start sm:items-center gap-3 text-sm">
+            <div className="bg-white/20 backdrop-blur-sm px-3 py-2 rounded-lg">
+              <span className="font-medium">🔄 Auto-refresh every 5s</span>
+            </div>
+            {backendStatus === 'error' && (
+              <div className="bg-orange-500/30 backdrop-blur-sm px-3 py-2 rounded-lg border border-orange-300">
+                <span className="font-medium">📱 Demo Mode</span>
+              </div>
+            )}
+          </div>
         </div>
       </div>
 
       {error && (
-        <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+        <div className="bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-xl p-4">
           <div className="flex items-center">
-            <span className="text-yellow-600 mr-2">⚠️</span>
-            <span className="text-yellow-800">{error}</span>
+            <span className="text-amber-600 dark:text-amber-400 mr-2">⚠️</span>
+            <span className="text-amber-800 dark:text-amber-300">{error}</span>
           </div>
         </div>
       )}
 
       {/* Class Selection */}
-      <div className="bg-white rounded-xl shadow-md p-6">
-        <h2 className="text-lg font-semibold mb-4">Select Class</h2>
+      <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-lg border border-slate-200 dark:border-slate-700 p-6">
+        <div className="flex items-center gap-3 mb-4">
+          <div className="w-10 h-10 bg-gradient-to-r from-indigo-500 to-purple-600 rounded-xl flex items-center justify-center">
+            <span className="text-white text-lg">🎯</span>
+          </div>
+          <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100">Select Class</h2>
+        </div>
         <select
           value={selectedClass}
           onChange={(e) => setSelectedClass(e.target.value)}
-          className="w-full md:w-64 p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+          className="w-full p-4 border border-slate-200 dark:border-slate-600 rounded-xl bg-white dark:bg-slate-700 text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-colors shadow-sm"
         >
-          <option value="">Choose a class</option>
+          <option value="">Choose a class to view attendance...</option>
           {classes.map(cls => (
             <option key={cls.id} value={cls.id}>
-              {cls.name} ({cls.level})
+              {cls.name} ({cls.level}) - {cls.student_count || 5} students
             </option>
           ))}
         </select>

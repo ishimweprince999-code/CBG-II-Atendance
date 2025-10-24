@@ -48,6 +48,6 @@ const SessionTimer = ({ endTime }) => {
       Time Left: {timeLeft}
     </div>
   );
-};
+}
 
 export default SessionTimer;

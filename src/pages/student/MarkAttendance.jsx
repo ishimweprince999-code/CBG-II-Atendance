@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import Timer from '../../components/common/Timer';
 
-const MarkAttendance = ({ activeSessions, attendanceRecords, setAttendanceRecords }) => {
+const MarkAttendance = ({ activeSessions, setAttendanceRecords }) => {
   const [rollNumber, setRollNumber] = useState('');
   const [selectedClass, setSelectedClass] = useState('');
   const [attendanceStatus, setAttendanceStatus] = useState('');
@@ -98,7 +98,7 @@ const MarkAttendance = ({ activeSessions, attendanceRecords, setAttendanceRecord
     }
 
     // Mark attendance as present
-    const updatedSession = {
+    const _updatedSession = {
       ...currentSession,
       attendances: {
         ...currentSession.attendances,
